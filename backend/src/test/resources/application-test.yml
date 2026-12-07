@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:founderreach_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+founderreach:
+  safety:
+    test-email: allowed-test@example.com
+    smtp-enabled: false
+  ai:
+    ollama:
+      enabled: false
+  seed:
+    enabled: true
+    csv-path: classpath:seed/indian_startups_seed.csv
